@@ -6,8 +6,8 @@ hero:
   text: "Gozar & thehole"
   tagline: "Memory-safe Rust proxy control plane, multi-node fleet manager, and zero-allocation proxy core built for resilience."
   image:
-    src: /showcase.png
-    alt: Gozar Control Plane Interface Showcase
+    src: /gozar-logo.svg
+    alt: Gozar & thehole Official Mark
   actions:
     - theme: brand
       text: Get Started

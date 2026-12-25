@@ -7,6 +7,7 @@ export default defineConfig({
   lastUpdated: true,
   appearance: "force-dark",
   head: [
+    ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
     ["link", { rel: "icon", type: "image/png", href: "/logo.png" }],
     ["meta", { name: "theme-color", content: "#1D1D1D" }],
     ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
@@ -20,7 +21,7 @@ export default defineConfig({
     ],
   ],
   themeConfig: {
-    logo: "/logo.png",
+    logo: "/logo.svg",
     siteTitle: "theholecore",
     search: {
       provider: "local",

@@ -27,5 +27,5 @@ Optional: Cloudflare Worker (WSS) ──▶ Authenticated Origin TLS ──▶ E
 
 | نسخه Gozar | شاخه | نسخه سازگار `thehole` | توضیح |
 | :--- | :--- | :--- | :--- |
-| `v0.3.0` | `codex/worker-ingress` | `v0.2.0` | شامل قابلیت اختیاری Cloudflare Worker WSS؛ در صورت استفاده از ورکر، `thehole` را از شاخه هم‌نام بسازید. |
+| `v0.3.0` | `master` | `v0.2.0` | روتینگ و اوت‌باند یکپارچه با اسکوپ نود، تنظیمات Mux/Fragment روی هاست، پیش‌نمایش چندفرمتی و پشتیبانی اختیاری Cloudflare Worker WSS. |
 | `v0.2.0` | `master` | `v0.2.0` | نسخه پایه جفت‌شده با ورکر `thehole-reality` و دفتر کل SQLite. |

@@ -6,8 +6,8 @@ hero:
   text: "گذر و thehole"
   tagline: "کنترل‌پلین پراکسی، مدیریت ناوگان چندنودی و هسته فوق‌سریع و memory-safe مبتنی بر Rust."
   image:
-    src: /showcase.png
-    alt: نمایش محیط پنل گذر
+    src: /gozar-logo.svg
+    alt: نشان رسمی گذر و thehole
   actions:
     - theme: brand
       text: شروع سریع

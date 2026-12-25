@@ -25,4 +25,4 @@ Gozar separates **Inbounds** (what the server listens on) from **Hosts** (how en
 Opening a subscription URL in a browser renders the bilingual **Persian (RTL) / English (LTR)** portal with:
 - Branded `profile_title`, `support_url`, and `announce` banner from `SubSettings`
 - Quota progress bar, remaining days, and HWID device limit status
-- Format tabs, QR code, and one-click deep links for 8 popular clients (`Happ`, `v2rayNG`, `Hiddify`, `Shadowrocket`, `Streisand`, `Clash Verge / Mihomo`, `Sing-Box`, `Zurvan Client`)
+- Format tabs, QR code, and one-click deep links for 8 popular clients (`Happ`, `v2rayNG`, `Hiddify`, `Shadowrocket`, `Streisand`, `Clash Verge / Mihomo`, `Sing-Box`, `thehole Client`)

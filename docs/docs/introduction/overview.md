@@ -27,5 +27,5 @@ Optional: Cloudflare Worker (WSS) ──▶ Authenticated Origin TLS ──▶ E
 
 | Gozar | Branch | Compatible `thehole` | Notes |
 | :--- | :--- | :--- | :--- |
-| `v0.3.0` | `codex/worker-ingress` | `v0.2.0` | Includes optional Cloudflare Worker WSS support; build `thehole` from its matching `codex/worker-ingress` branch when enabling Worker ingress. |
+| `v0.3.0` | `master` | `v0.2.0` | Node-scoped Ledger Routing & Outbounds, hosts Mux/Fragment, multi-format preview, and optional Cloudflare Worker WSS support. |
 | `v0.2.0` | `master` | `v0.2.0` | Baseline paired release with `thehole-reality` worker and managed SQLite ledger. |
