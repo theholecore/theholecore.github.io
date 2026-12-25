@@ -1,0 +1,175 @@
+:root,
+.dark {
+  --vp-font-family-base: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --vp-font-family-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --vp-c-bg: #1d1d1d;
+  --vp-c-bg-alt: #161616;
+  --vp-c-bg-elv: #242424;
+  --vp-c-bg-soft: #242424;
+
+  --vp-c-border: rgba(110, 110, 110, 0.35);
+  --vp-c-divider: rgba(110, 110, 110, 0.25);
+  --vp-c-gutter: rgba(110, 110, 110, 0.2);
+
+  --vp-c-text-1: #fdfdfd;
+  --vp-c-text-2: rgba(253, 253, 253, 0.78);
+  --vp-c-text-3: rgba(253, 253, 253, 0.54);
+
+  --vp-c-brand-1: #007bb5;
+  --vp-c-brand-2: #0d8cc7;
+  --vp-c-brand-3: #007bb5;
+  --vp-c-brand-soft: rgba(0, 123, 181, 0.16);
+
+  --vp-c-warning-1: #f08700;
+  --vp-c-warning-2: #f08700;
+  --vp-c-warning-3: #f08700;
+  --vp-c-warning-soft: rgba(240, 135, 0, 0.14);
+
+  --vp-c-danger-1: #f08700;
+  --vp-c-danger-soft: rgba(240, 135, 0, 0.14);
+
+  --vp-code-block-bg: #161616;
+  --vp-code-tab-bg: #161616;
+  --vp-code-tab-active-bar-color: #007bb5;
+
+  --vp-button-brand-bg: #007bb5;
+  --vp-button-brand-hover-bg: #0d8cc7;
+  --vp-button-brand-active-bg: #006a9c;
+  --vp-button-brand-text: #fdfdfd;
+  --vp-button-brand-border: transparent;
+
+  --vp-button-alt-bg: #6e6e6e;
+  --vp-button-alt-hover-bg: #7d7d7d;
+  --vp-button-alt-text: #fdfdfd;
+  --vp-button-alt-border: transparent;
+
+  --vp-home-hero-name-color: #fdfdfd;
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+
+  --vp-nav-bg-color: #161616;
+  --vp-sidebar-bg-color: #161616;
+  --vp-local-nav-bg-color: #1d1d1d;
+}
+
+html,
+body {
+  background-color: #1d1d1d;
+  color: #fdfdfd;
+  overflow-x: hidden;
+}
+
+html[lang="fa-IR"] {
+  --vp-font-family-base: "Vazirmatn", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  direction: rtl;
+}
+
+html[lang="fa-IR"] .vp-doc div[class*="language-"],
+html[lang="fa-IR"] .vp-doc pre,
+html[lang="fa-IR"] .vp-doc code {
+  direction: ltr;
+  text-align: left;
+}
+
+html[lang="fa-IR"] .vp-doc p code,
+html[lang="fa-IR"] .vp-doc li code,
+html[lang="fa-IR"] .vp-doc td code {
+  unicode-bidi: isolate;
+}
+
+html[lang="fa-IR"] .VPDocAsideOutline .outline-marker {
+  left: auto;
+  right: -1px;
+}
+
+html[lang="fa-IR"] .VPSidebarItem .indicator {
+  left: auto;
+  right: -16px;
+}
+
+html[lang="fa-IR"] .VPNavBarTitle .logo {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
+html[lang="fa-IR"] .VPNavBarSearch {
+  padding-left: 0;
+  padding-right: 24px;
+}
+
+html[lang="fa-IR"] .VPNavBarSearchButton {
+  gap: 8px;
+}
+
+html[lang="fa-IR"] .DocSearch-Button-Keys {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+.vp-doc img {
+  border-radius: 10px;
+  border: 1px solid rgba(110, 110, 110, 0.35);
+}
+
+.VPHomeHero {
+  background-image:
+    linear-gradient(to right, rgba(110, 110, 110, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(110, 110, 110, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-bottom: 1px solid rgba(110, 110, 110, 0.2);
+}
+
+.VPHomeHero .image-src {
+  border-radius: 12px;
+  border: 1px solid rgba(110, 110, 110, 0.35);
+  max-width: 440px;
+}
+
+.VPFeature {
+  background-color: #242424 !important;
+  border: 1px solid rgba(110, 110, 110, 0.28) !important;
+  border-radius: 12px !important;
+  transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+.VPFeature:hover {
+  border-color: #007bb5 !important;
+  transform: translateY(-2px);
+}
+
+.vp-doc .custom-block.warning,
+.vp-doc .custom-block.danger {
+  background-color: rgba(240, 135, 0, 0.1);
+  border: 1px solid rgba(240, 135, 0, 0.45);
+}
+
+.vp-doc .custom-block.tip,
+.vp-doc .custom-block.info {
+  background-color: rgba(0, 123, 181, 0.1);
+  border: 1px solid rgba(0, 123, 181, 0.4);
+}
+
+.vp-doc table {
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: rgba(22, 22, 22, 0.6);
+}
+
+.VPNavBar {
+  border-bottom: 1px solid rgba(110, 110, 110, 0.25);
+}
+
+.VPFooter {
+  border-top: 1px solid rgba(110, 110, 110, 0.25);
+  background-color: #161616 !important;
+}
+
+@media (max-width: 640px) {
+  .VPHomeHero .image-src {
+    max-width: 100%;
+  }
+}

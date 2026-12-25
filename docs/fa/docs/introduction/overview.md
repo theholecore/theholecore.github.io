@@ -1,0 +1,31 @@
+# معرفی کلی
+
+سازمان **theholecore** دو پروژه متن‌باز جفت‌شده به زبان **Rust** تحت لایسنس **AGPL-3.0** را نگهداری می‌کند:
+
+| پروژه | مخزن | نقش | آخرین ریلیز |
+| :--- | :--- | :--- | :--- |
+| **گذر (`Gozar`)** | [theholecore/gozar](https://github.com/theholecore/gozar) | کنترل‌پلین، مدیریت ناوگان، موتور سابسکریپشن و رابط وب | `v0.3.0` |
+| **`thehole`** | [theholecore/thehole](https://github.com/theholecore/thehole) | هسته پراکسی zero-allocation، ورکر REALITY و دفتر کل SQLite | `v0.2.0` |
+
+## معماری سیستم
+
+```text
+Clients / Public Portal
+  ├── HTTPS /sub & /portal ──▶ Gozar Control Plane (SQLite WAL + AES-256-GCM Vault)
+  └── REALITY / XHTTP / Hy2 / WSS ──▶ Edge Nodes (thehole + gozar-agent)
+                                         └── THEHOLE_LEDGER (Crash-Safe SQLite)
+Optional: Cloudflare Worker (WSS) ──▶ Authenticated Origin TLS ──▶ Edge Node
+```
+
+## مرزهای طراحی
+
+- **کنترل‌پلین خالص:** گذر فقط مدیریت دسترسی، سهمیه، روتینگ، هاست‌ها و ناوگان را انجام می‌دهد. فروش، کیف‌پول، پرداخت و ربات فروشگاه باید در سرویس خارجی متصل به Provisioning API پیاده‌سازی شوند.
+- **اجرای Fail-Closed:** در حالت `THEHOLE_LEDGER`، نودهای لبه فقط تحت مجوزهای فعال و غیرمنقضی صادرشده توسط کنترلر واحد ترافیک را عبور می‌دهند.
+- **استاندارد سخت‌گیرانه Rust:** هر دو workspace از Rust Edition 2024 با `deny(unsafe_code)` (جز مرزهای محدود و ممیزی‌شده در `thehole`)، `deny(unwrap_used)`، `deny(expect_used)` و `deny(panic)` استفاده می‌کنند.
+
+## سازگاری نسخه‌ها
+
+| نسخه Gozar | شاخه | نسخه سازگار `thehole` | توضیح |
+| :--- | :--- | :--- | :--- |
+| `v0.3.0` | `codex/worker-ingress` | `v0.2.0` | شامل قابلیت اختیاری Cloudflare Worker WSS؛ در صورت استفاده از ورکر، `thehole` را از شاخه هم‌نام بسازید. |
+| `v0.2.0` | `master` | `v0.2.0` | نسخه پایه جفت‌شده با ورکر `thehole-reality` و دفتر کل SQLite. |
