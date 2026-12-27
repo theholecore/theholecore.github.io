@@ -1,0 +1,66 @@
+[
+  {
+    "profile": "loss",
+    "mode": "TheHole QUIC",
+    "speed": 11.54,
+    "cpu": 61.44,
+    "rss": 51.11,
+    "recovery": 28.378
+  },
+  {
+    "profile": "loss",
+    "mode": "BackPack QUIC",
+    "speed": 9.13,
+    "cpu": 188.267,
+    "rss": 87.8,
+    "recovery": 0.3118
+  },
+  {
+    "profile": "loss",
+    "mode": "TheHole WSS",
+    "speed": 7.47,
+    "cpu": 29.44,
+    "rss": 30.21,
+    "recovery": 3.644
+  },
+  {
+    "profile": "loss",
+    "mode": "BackPack WSS",
+    "speed": 94.95,
+    "cpu": 10.56,
+    "rss": 94.96,
+    "recovery": 3.835
+  },
+  {
+    "profile": "clean",
+    "mode": "TheHole QUIC",
+    "speed": 1319.33,
+    "cpu": 12.608,
+    "rss": 35.1,
+    "recovery": 28.1348
+  },
+  {
+    "profile": "clean",
+    "mode": "BackPack QUIC",
+    "speed": 1436.7,
+    "cpu": 21.488,
+    "rss": 105.74,
+    "recovery": 0.10729999999999999
+  },
+  {
+    "profile": "clean",
+    "mode": "TheHole WSS",
+    "speed": 1972.88,
+    "cpu": 9.024,
+    "rss": 27.7,
+    "recovery": 3.0791999999999997
+  },
+  {
+    "profile": "clean",
+    "mode": "BackPack WSS",
+    "speed": 1407.26,
+    "cpu": 6.192,
+    "rss": 99.6,
+    "recovery": 3.079
+  }
+]

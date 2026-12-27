@@ -173,3 +173,27 @@ html[lang="fa-IR"] .DocSearch-Button-Keys {
     max-width: 100%;
   }
 }
+
+/* Keep the documentation menu on a single row alongside the search control. */
+@media (min-width: 768px) and (max-width: 1140px) {
+  .VPNavBar .VPNavBarMenuLink,
+  .VPNavBar .VPNavBarMenuGroup > button { padding-inline: 7px; }
+  .VPNavBar .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button-Keys { display: none; }
+  .VPNavBar .DocSearch-Button { min-width: 0; }
+}
+.vp-doc[class*="_docs_tunnel_"] {
+  --vp-c-brand-1: #7bcfff;
+  --vp-c-brand-2: #a7deff;
+}
+.vp-doc[class*="_docs_tunnel_"] div[class*="language-"] pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vp-doc[class*="_docs_tunnel_"] th {
+  white-space: nowrap;
+}
+html[lang="fa-IR"] .VPNavBar .VPFlyout > .menu {
+  left: 0;
+  right: auto;
+}

@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "theholecore"
   text: "گذر و thehole"
-  tagline: "کنترل‌پلین پراکسی، مدیریت ناوگان چندنودی و هسته فوق‌سریع و memory-safe مبتنی بر Rust."
+  tagline: "با پنل گذر نودها را مدیریت کنید، هستهٔ thehole را اجرا کنید و با TheHole Tunnel سرویس‌های دو سرور را به هم وصل کنید."
   image:
     src: /gozar-logo.svg
     alt: نشان رسمی گذر و thehole
@@ -12,6 +12,9 @@ hero:
     - theme: brand
       text: شروع سریع
       link: /fa/docs/introduction/quick-start
+    - theme: alt
+      text: نصب تانل
+      link: /fa/docs/tunnel/quick-start
     - theme: alt
       text: English
       link: /

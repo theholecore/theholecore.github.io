@@ -52,6 +52,11 @@ const installTabs = computed(() => [
     code: `sha256sum --strict -c SHA256SUMS\ntar -xzf gozar-v0.3.0-linux-x86_64.tar.gz\nbash gozar-v0.3.0-linux-x86_64/install.sh`,
   },
   {
+    id: "tunnel",
+    label: "TheHole Tunnel",
+    code: "curl -fsSL https://raw.githubusercontent.com/theholecore/thehole-tunnel/main/install.sh | sudo bash",
+  },
+  {
     id: "docker",
     label: "Docker / RustOps",
     code: `git clone https://github.com/theholecore/gozar.git\ncd gozar && cp .env.example .env\ndocker compose up -d`,
@@ -120,6 +125,35 @@ async function copyInstall() {
       </a>
     </div>
 
+    <section class="thc-tunnel" aria-labelledby="tunnel-title">
+      <div>
+        <div class="thc-tunnel-heading" dir="ltr">
+          <h2 id="tunnel-title">TheHole Tunnel</h2>
+          <span class="thc-badge thc-badge-blue">v0.5.0</span>
+        </div>
+        <p>{{ isFa
+          ? "پورت‌های TCP و UDP دو سرور لینوکسی را با یک لینک یک‌بارمصرف به هم وصل کنید."
+          : "Pair two Linux hosts with a single-use link and forward TCP or UDP ports." }}</p>
+        <nav class="thc-tunnel-links" :aria-label="isFa ? 'راهنمای تانل' : 'Tunnel guides'">
+          <a :href="isFa ? '/fa/docs/tunnel/quick-start' : '/docs/tunnel/quick-start'">{{ isFa ? "نصب و اتصال" : "Install and pair" }}</a>
+          <a :href="isFa ? '/fa/docs/tunnel/backpack' : '/docs/tunnel/backpack'">{{ isFa ? "مهاجرت از BackPack" : "Move from BackPack" }}</a>
+          <a :href="isFa ? '/fa/docs/tunnel/benchmarks' : '/docs/tunnel/benchmarks'">{{ isFa ? "نتایج آزمون" : "Benchmarks" }}</a>
+          <a href="https://github.com/theholecore/thehole-tunnel">GitHub</a>
+        </nav>
+      </div>
+      <svg viewBox="0 0 310 124" width="310" height="124" aria-hidden="true" fill="none">
+        <g stroke="#62c6fd" stroke-width="1.5">
+          <path d="M37 62 C105 62 100 19 155 19 S205 62 273 62 M37 62 C105 62 100 105 155 105 S205 62 273 62" opacity=".55"/>
+          <path d="M37 62H273"/>
+          <circle v-for="x in [37,273]" :key="x" :cx="x" cy="62" r="22" fill="#133247"/>
+        </g>
+        <g fill="#b9e8ff">
+          <circle v-for="x in [37,273]" :key="x" :cx="x" cy="62" r="6"/>
+          <circle v-for="y in [19,62,105]" :key="y" cx="155" :cy="y" r="3.5"/>
+        </g>
+      </svg>
+    </section>
+
     <div class="thc-block">
       <div class="thc-block-header">
         <h2>{{ isFa ? "نمای زنده محیط پنل گذر" : "Inside the Gozar Control Plane" }}</h2>
@@ -156,7 +190,7 @@ async function copyInstall() {
             :aria-selected="activeInstall === item.id"
             class="thc-tab"
             :class="{ active: activeInstall === item.id }"
-            @click="activeInstall = item.id"
+            @click="activeInstall = item.id; copied = false"
           >
             {{ item.label }}
           </button>
@@ -190,6 +224,29 @@ async function copyInstall() {
   flex-direction: column;
   gap: 2.75rem;
 }
+
+.thc-tunnel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #335169;
+  border-radius: 12px;
+  background: linear-gradient(115deg, #1a2834, #15222c);
+}
+.thc-tunnel-heading, .thc-tunnel-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+}
+.thc-tunnel-heading { width: fit-content; }
+.thc-tunnel h2 { margin: 0; padding: 0; border: 0; font-size: 1.35rem; font-weight: 650; }
+.thc-tunnel p { margin: .75rem 0 1rem; line-height: 1.75; color: #d3dae0; }
+.thc-tunnel-links a { font-size: .925rem; font-weight: 600; color: #85d4ff; }
+.thc-tunnel-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.thc-tunnel svg { flex: 0 0 auto; }
 
 .thc-grid-two {
   display: grid;
@@ -351,6 +408,9 @@ async function copyInstall() {
 }
 
 .thc-code-box pre {
+  padding-right: 4.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: "Geist Mono", ui-monospace, monospace;
   font-size: 0.85rem;
@@ -420,6 +480,7 @@ async function copyInstall() {
 }
 
 @media (max-width: 768px) {
+  .thc-tunnel svg { display: none; }
   .thc-grid-two {
     grid-template-columns: 1fr;
   }

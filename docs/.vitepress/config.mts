@@ -2,7 +2,7 @@ import { defineConfig } from "vitepress";
 
 export default defineConfig({
   title: "theholecore",
-  description: "Memory-safe Rust proxy infrastructure — Gozar Control Plane & thehole Core",
+  description: "Gozar control panel, thehole proxy core and TheHole Tunnel for Linux",
   cleanUrls: true,
   lastUpdated: true,
   appearance: "force-dark",
@@ -63,12 +63,14 @@ export default defineConfig({
           { text: "Guide", link: "/docs/introduction/overview" },
           { text: "Gozar Panel", link: "/docs/panel/installation" },
           { text: "thehole Core", link: "/docs/core/overview" },
+          { text: "Tunnel", link: "/docs/tunnel/quick-start" },
           { text: "Roadmap", link: "/docs/operations/roadmap" },
           {
             text: "Releases",
             items: [
               { text: "Gozar v0.3.0", link: "https://github.com/theholecore/gozar/releases/tag/v0.3.0" },
               { text: "thehole v0.2.0", link: "https://github.com/theholecore/thehole/releases/tag/v0.2.0" },
+              { text: "TheHole Tunnel v0.5.0", link: "https://github.com/theholecore/thehole-tunnel/releases/tag/v0.5.0" },
             ],
           },
         ],
@@ -101,6 +103,15 @@ export default defineConfig({
             ],
           },
           {
+            text: "TheHole Tunnel",
+            items: [
+              { text: "Install & pair two hosts", link: "/docs/tunnel/quick-start" },
+              { text: "Manage with Gozar", link: "/docs/tunnel/gozar" },
+              { text: "BackPack links & migration", link: "/docs/tunnel/backpack" },
+              { text: "Performance & recovery", link: "/docs/tunnel/benchmarks" },
+            ],
+          },
+          {
             text: "Operations & Roadmap",
             items: [
               { text: "RustOps & Recovery", link: "/docs/operations/rustops-and-recovery" },
@@ -113,7 +124,7 @@ export default defineConfig({
           text: "Edit this page on GitHub",
         },
         footer: {
-          message: "Released under the AGPL-3.0 License.",
+          message: "Gozar & thehole core · AGPL-3.0",
           copyright: "theholecore — Gozar & thehole",
         },
       },
@@ -124,18 +135,20 @@ export default defineConfig({
       dir: "rtl",
       link: "/fa/",
       title: "theholecore · گذر",
-      description: "زیرساخت پراکسی امن با Rust — پنل مدیریت گذر (Gozar) و هسته thehole",
+      description: "راهنمای پنل گذر، هستهٔ thehole و راه‌اندازی TheHole Tunnel در لینوکس",
       themeConfig: {
         nav: [
           { text: "راهنما", link: "/fa/docs/introduction/overview" },
           { text: "پنل گذر", link: "/fa/docs/panel/installation" },
           { text: "هسته thehole", link: "/fa/docs/core/overview" },
+          { text: "تانل", link: "/fa/docs/tunnel/quick-start" },
           { text: "نقشه راه", link: "/fa/docs/operations/roadmap" },
           {
             text: "انتشارها",
             items: [
               { text: "Gozar v0.3.0", link: "https://github.com/theholecore/gozar/releases/tag/v0.3.0" },
               { text: "thehole v0.2.0", link: "https://github.com/theholecore/thehole/releases/tag/v0.2.0" },
+              { text: "TheHole Tunnel v0.5.0", link: "https://github.com/theholecore/thehole-tunnel/releases/tag/v0.5.0" },
             ],
           },
         ],
@@ -168,6 +181,15 @@ export default defineConfig({
             ],
           },
           {
+            text: "TheHole Tunnel",
+            items: [
+              { text: "نصب و اتصال دو سرور", link: "/fa/docs/tunnel/quick-start" },
+              { text: "مدیریت از گذر", link: "/fa/docs/tunnel/gozar" },
+              { text: "اتصال به BackPack و مهاجرت", link: "/fa/docs/tunnel/backpack" },
+              { text: "سرعت و بازیابی اتصال", link: "/fa/docs/tunnel/benchmarks" },
+            ],
+          },
+          {
             text: "عملیات و نقشه راه",
             items: [
               { text: "RustOps و بازیابی", link: "/fa/docs/operations/rustops-and-recovery" },
@@ -187,7 +209,7 @@ export default defineConfig({
           text: "ویرایش این صفحه در GitHub",
         },
         footer: {
-          message: "منتشرشده تحت لایسنس AGPL-3.0.",
+          message: "پنل گذر و هستهٔ thehole · AGPL-3.0",
           copyright: "theholecore — گذر و thehole",
         },
       },

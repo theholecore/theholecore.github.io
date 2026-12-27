@@ -4,7 +4,7 @@ layout: home
 hero:
   name: "theholecore"
   text: "Gozar & thehole"
-  tagline: "Memory-safe Rust proxy control plane, multi-node fleet manager, and zero-allocation proxy core built for resilience."
+  tagline: "Manage nodes with Gozar, run thehole Core and connect services with TheHole Tunnel."
   image:
     src: /gozar-logo.svg
     alt: Gozar & thehole Official Mark
@@ -12,6 +12,9 @@ hero:
     - theme: brand
       text: Get Started
       link: /docs/introduction/quick-start
+    - theme: alt
+      text: Install Tunnel
+      link: /docs/tunnel/quick-start
     - theme: alt
       text: فارسی
       link: /fa/
