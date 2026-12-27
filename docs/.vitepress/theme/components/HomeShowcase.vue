@@ -129,13 +129,14 @@ async function copyInstall() {
       <div>
         <div class="thc-tunnel-heading" dir="ltr">
           <h2 id="tunnel-title">TheHole Tunnel</h2>
-          <span class="thc-badge thc-badge-blue">v0.5.0</span>
+          <span class="thc-badge thc-badge-blue">v0.7.0</span>
         </div>
         <p>{{ isFa
-          ? "پورت‌های TCP و UDP دو سرور لینوکسی را با یک لینک یک‌بارمصرف به هم وصل کنید."
-          : "Pair two Linux hosts with a single-use link and forward TCP or UDP ports." }}</p>
+          ? "دو سرور لینوکسی را با یک لینک یک‌بارمصرف به هم وصل کنید. سرعت روش‌های مختلف را در گذر بسنجید و پورت‌های TCP و UDP را مدیریت کنید."
+          : "Pair two Linux hosts with a single-use link. Forward TCP or UDP ports and compare transport performance in Gozar." }}</p>
         <nav class="thc-tunnel-links" :aria-label="isFa ? 'راهنمای تانل' : 'Tunnel guides'">
           <a :href="isFa ? '/fa/docs/tunnel/quick-start' : '/docs/tunnel/quick-start'">{{ isFa ? "نصب و اتصال" : "Install and pair" }}</a>
+          <a :href="isFa ? '/fa/docs/tunnel/gozar' : '/docs/tunnel/gozar'">{{ isFa ? "مدیریت در گذر" : "Manage in Gozar" }}</a>
           <a :href="isFa ? '/fa/docs/tunnel/backpack' : '/docs/tunnel/backpack'">{{ isFa ? "مهاجرت از BackPack" : "Move from BackPack" }}</a>
           <a :href="isFa ? '/fa/docs/tunnel/benchmarks' : '/docs/tunnel/benchmarks'">{{ isFa ? "نتایج آزمون" : "Benchmarks" }}</a>
           <a href="https://github.com/theholecore/thehole-tunnel">GitHub</a>

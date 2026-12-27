@@ -1,6 +1,6 @@
 # Pair two servers
 
-TheHole Tunnel v0.5.0 forwards TCP and UDP services between two Linux x86_64 hosts. In this example a request to `127.0.0.1:8080` on the ingress in Iran reaches a service on `127.0.0.1:9000` on the exit abroad. Check the service on the exit first.
+TheHole Tunnel v0.7.0 forwards TCP and UDP services between two Linux x86_64 hosts. In this example a request to `127.0.0.1:8080` on the ingress in Iran reaches a service on `127.0.0.1:9000` on the exit abroad. Check the service on the exit first.
 
 ## Install on each host
 
@@ -8,7 +8,7 @@ TheHole Tunnel v0.5.0 forwards TCP and UDP services between two Linux x86_64 hos
 curl -fsSL https://raw.githubusercontent.com/theholecore/thehole-tunnel/main/install.sh | sudo bash
 ```
 
-You can [review the installer](https://github.com/theholecore/thehole-tunnel/blob/main/install.sh) before running it. For offline installation, copy `tht-install.sh` and `SHA256SUMS` from the [same release](https://github.com/theholecore/thehole-tunnel/releases/tag/v0.5.0) into one directory. Verify the installer against a trusted copy of the checksums.
+You can [review the installer](https://github.com/theholecore/thehole-tunnel/blob/main/install.sh) before running it. For offline installation, copy `tht-install.sh` and `SHA256SUMS` from the [same release](https://github.com/theholecore/thehole-tunnel/releases/tag/v0.7.0) into one directory. Verify the installer against a trusted copy of the checksums.
 
 ```bash
 grep ' tht-install.sh$' SHA256SUMS | sha256sum --check --strict - &&
@@ -24,7 +24,7 @@ Use `sudo tht` to reopen the Persian menu. For centralized management [enroll bo
 | Reverse (default) | Ingress in Iran | Exit abroad |
 | Direct (`--direct`) | Exit abroad | Ingress in Iran |
 
-Allow the peer to reach the link port on the listener. Pairing requires TCP, including for QUIC. Keep TCP open for H2 and WSS. Allow UDP as well for QUIC and auto. The service port is separate. Its default bind address limits access to the ingress host.
+Allow the peer to reach the link port on the listener. Pairing requires TCP, including for QUIC. Keep TCP open for TCP, TCPMUX, H2 and WSS. Allow UDP as well for QUIC and auto. The service port is separate. Its default bind address limits access to the ingress host.
 
 ## Create and join
 
@@ -41,6 +41,23 @@ sudo tht addtunnel
 ```
 
 Repeat `--map` to include other ports, for example `--map udp:5000:6000`. Use `--transport h2` on the creator if only TCP is available. To try smaller buffers, add `--lean` separately on each side and [measure the effect](./benchmarks).
+
+## Choose a transport and pool size
+
+Check `tht --version` for 0.7.0 on both hosts. For TCP-only services try this **instead of** the create command above. Join as usual with `sudo tht addtunnel` on the peer.
+
+```bash
+sudo tht create --name iran --endpoint 192.0.2.10:7443 --transport tcpmux --pool 2 --map 8080:9000
+```
+
+| Transport | Service ports | How to use `--pool` |
+| --- | --- | --- |
+| `auto`, `quic` | TCP and UDP | Leave at 0. Auto tries QUIC and can fall back to H2. |
+| `tcp` | TCP only | Each stream gets its own TLS connection. Set 1–8 to cap warm spares. |
+| `tcpmux` | TCP only | Streams share TLS connections. Set 1–8 to cap the connection pool. |
+| `h2`, `wss` | TCP and UDP | Keep 0 or 1 for UDP mappings. Values 2–8 require TCP-only mappings. |
+
+A larger pool can reduce throughput on some paths. See the [Iran–Türkiye results](./benchmarks). Before upgrading from 0.5 back up your settings and check [rollback limits in Gozar](./gozar).
 
 ## Verify and operate
 

@@ -1,6 +1,6 @@
 # BackPack links and migration
 
-Choose based on which engine runs on the other server. TheHole Tunnel v0.5.0 can read BackPack v1 and v2 **setup** links. Connectivity test links are unsupported.
+Choose based on which engine runs on the other server. TheHole Tunnel v0.7.0 can read BackPack v1 and v2 **setup** links. Connectivity test links are unsupported.
 
 | Goal | Command | Engine after setup |
 | --- | --- | --- |
@@ -30,6 +30,14 @@ A BackPack link includes credentials. The hidden prompt keeps it out of shell hi
 4. For a parallel pilot, create a separate pair on unused service and link ports using [the quick start](./quick-start). If a cutover fails, stop the new pair, restore the previous service and verify the original route before retrying.
 
 Migration covers up to 32 individual TCP and UDP mappings to local targets. TCP and UDP count separately. The new link defaults to `auto`. Layer 3 interfaces, original keys and BackPack-specific transports are outside this conversion.
+
+## Import a batch in Gozar
+
+For a single TCP-only migration, the listener can run `sudo tht addtunnel --migrate --transport tcpmux --pool 2`. Keep Auto for UDP.
+
+In [compatible Gozar builds](./gozar), select ingress and exit, then paste up to 32 v1 or v2 setup links into the batch import dialog. Check the browser preview for direction, listener address and mappings. BackPack tokens and keys stay in the browser. Destinations must be local. An invalid entry blocks the whole batch.
+
+All drafts start disabled. Check for port conflicts with services outside Gozar, then try one pair on spare ports before enabling the rest.
 
 ## What was tested
 

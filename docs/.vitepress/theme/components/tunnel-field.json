@@ -1,0 +1,74 @@
+[
+  {
+    "mode": "TheHole 0.7 TCPMUX ×2",
+    "speed": 183.3,
+    "rss": 28.09,
+    "cpu": 35.84
+  },
+  {
+    "mode": "TheHole 0.7 AUTO",
+    "speed": 131.31,
+    "rss": 28.21,
+    "cpu": 38.4
+  },
+  {
+    "mode": "TheHole 0.7 WSS ×8",
+    "speed": 117.04,
+    "rss": 29.5,
+    "cpu": 48.0
+  },
+  {
+    "mode": "TheHole 0.6 WSS ×8",
+    "speed": 113.1,
+    "rss": 35.87,
+    "cpu": 62.93
+  },
+  {
+    "mode": "TheHole 0.7 H2 ×8",
+    "speed": 111.18,
+    "rss": 27.27,
+    "cpu": 45.23
+  },
+  {
+    "mode": "TheHole 0.6 H2 ×8",
+    "speed": 108.49,
+    "rss": 25.51,
+    "cpu": 45.65
+  },
+  {
+    "mode": "TheHole 0.6 TCPMUX ×8",
+    "speed": 106.63,
+    "rss": 27.63,
+    "cpu": 47.15
+  },
+  {
+    "mode": "TheHole 0.7 TCPMUX ×8",
+    "speed": 103.91,
+    "rss": 27.66,
+    "cpu": 44.37
+  },
+  {
+    "mode": "BackPack 2.0 WSS",
+    "speed": 86.83,
+    "rss": 55.41,
+    "cpu": 87.04
+  },
+  {
+    "mode": "TheHole 0.6 TCP",
+    "speed": 83.55,
+    "rss": 18.64,
+    "cpu": 55.89
+  },
+  {
+    "mode": "TheHole 0.7 TCP",
+    "speed": 76.9,
+    "rss": 19.22,
+    "cpu": 61.01
+  },
+  {
+    "mode": "BackPack 2.0 TCPMUX",
+    "speed": 28.06,
+    "rss": 42.28,
+    "cpu": 121.17
+  }
+]
