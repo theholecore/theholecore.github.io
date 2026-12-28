@@ -23,4 +23,4 @@
 - **پین‌کردن IP/CIDR نود:** مسدودسازی خودکار درخواست‌های ایجنت از IPهای غیرمجاز همراه با ثبت رویداد `agent.ip_rejected`.
 - **چرخش یک‌کلیکی کلید نود:** تولید کلید جدید `edge:<node_uuid>` مستقیم از کارت همان نود.
 
-آسیب‌پذیری‌های امنیتی را محرمانه در [GitHub Security Advisories](https://github.com/theholecore/gozar/security/advisories/new) گزارش دهید.
+برای گزارش محرمانهٔ آسیب‌پذیری‌ها، [راهنمای امنیتی گذر](https://github.com/theholecore/gozar/security/policy) را بخوانید.

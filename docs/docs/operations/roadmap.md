@@ -1,6 +1,6 @@
 # Engineering Roadmap
 
-Full detailed specifications live in [theholecore/gozar/docs/roadmap](https://github.com/theholecore/gozar/tree/master/docs/roadmap).
+Full detailed specifications live in [theholecore/gozar/docs/roadmap](https://github.com/theholecore/gozar/tree/production/docs/roadmap).
 
 ## Planned Waves
 

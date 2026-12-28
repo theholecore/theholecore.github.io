@@ -1,6 +1,6 @@
 # نقشه راه مهندسی
 
-نسخه کامل و جزئیات پیاده‌سازی هر موج در [theholecore/gozar/docs/roadmap](https://github.com/theholecore/gozar/tree/master/docs/roadmap) نگهداری می‌شود.
+نسخه کامل و جزئیات پیاده‌سازی هر موج در [theholecore/gozar/docs/roadmap](https://github.com/theholecore/gozar/tree/production/docs/roadmap) نگهداری می‌شود.
 
 ## موج‌های برنامه‌ریزی‌شده
 

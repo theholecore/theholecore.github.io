@@ -24,4 +24,4 @@
 - **1-Click Key Rotation:** Rotate `edge:<node_uuid>` keys directly inside the node card without affecting other nodes.
 - **Encrypted Vault:** Private keys, Cloudflare tokens, and notification channel secrets are encrypted at rest with AES-256-GCM.
 
-Report security vulnerabilities privately via [GitHub Security Advisories](https://github.com/theholecore/gozar/security/advisories/new).
+Follow the [Gozar security policy](https://github.com/theholecore/gozar/security/policy) to report vulnerabilities privately.

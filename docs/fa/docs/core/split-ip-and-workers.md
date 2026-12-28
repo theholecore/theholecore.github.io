@@ -8,7 +8,7 @@
 - **هسته دانلود:** درخواست‌های `GET` کلاینت را می‌پذیرد و با لینک HTTP/2 احراز هویت‌شده (TLS یا REALITY تاییدشده) به سرور آپلود وصل می‌شود و نیازی به لیست کاربران ندارد.
 - **فرمت کلاینت:** در خروجی `xray` JSON (`downloadSettings`) و لینک‌های VLESS سازگار منتشر می‌شود.
 
-راهنمای کامل در [docs/split-ip.md](https://github.com/theholecore/gozar/blob/master/docs/split-ip.md).
+راهنمای کامل در [docs/split-ip.md](https://github.com/theholecore/gozar/blob/production/docs/split-ip.md).
 
 ## رله اختیاری Cloudflare Worker over WSS
 
