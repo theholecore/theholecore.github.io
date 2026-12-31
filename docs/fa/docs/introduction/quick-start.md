@@ -4,12 +4,12 @@
 
 ## روش ۱: نصب از آرشیو ریلیز (`install.sh`)
 
-آرشیوهای هم‌نسخه و فایل `SHA256SUMS` را از [ریلیزهای Gozar](https://github.com/theholecore/gozar/releases/tag/v0.3.0) و [ریلیزهای thehole](https://github.com/theholecore/thehole/releases/tag/v0.2.0) در پوشه‌های جدا دانلود کنید:
+آرشیوهای هم‌نسخه و فایل `SHA256SUMS` را از [ریلیزهای Gozar](https://github.com/theholecore/gozar/releases/tag/v0.5.1) و [ریلیزهای thehole](https://github.com/theholecore/thehole/releases/tag/v0.2.0) در پوشه‌های جدا دانلود کنید:
 
 ```bash
 sha256sum --strict -c SHA256SUMS
-tar -xzf gozar-v0.3.0-linux-x86_64.tar.gz
-bash gozar-v0.3.0-linux-x86_64/install.sh
+tar -xzf gozar-v0.5.1-linux-x86_64.tar.gz
+bash gozar-v0.5.1-linux-x86_64/install.sh
 ```
 
 نصاب ابتدا چک‌سام فایل‌ها را تایید کرده و سپس symlink `current` را زیر `$HOME/.local/opt` یا `$PREFIX` تنظیم می‌کند.

@@ -68,7 +68,7 @@ export default defineConfig({
           {
             text: "Releases",
             items: [
-              { text: "Gozar v0.3.0", link: "https://github.com/theholecore/gozar/releases/tag/v0.3.0" },
+              { text: "Gozar v0.5.1", link: "https://github.com/theholecore/gozar/releases/tag/v0.5.1" },
               { text: "thehole v0.2.0", link: "https://github.com/theholecore/thehole/releases/tag/v0.2.0" },
               { text: "TheHole Tunnel v0.7.0", link: "https://github.com/theholecore/thehole-tunnel/releases/tag/v0.7.0" },
             ],
@@ -146,7 +146,7 @@ export default defineConfig({
           {
             text: "انتشارها",
             items: [
-              { text: "Gozar v0.3.0", link: "https://github.com/theholecore/gozar/releases/tag/v0.3.0" },
+              { text: "Gozar v0.5.1", link: "https://github.com/theholecore/gozar/releases/tag/v0.5.1" },
               { text: "thehole v0.2.0", link: "https://github.com/theholecore/thehole/releases/tag/v0.2.0" },
               { text: "TheHole Tunnel v0.7.0", link: "https://github.com/theholecore/thehole-tunnel/releases/tag/v0.7.0" },
             ],

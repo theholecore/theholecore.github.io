@@ -17,6 +17,14 @@ Gozar runs as a single self-contained binary (`gozar`, built from `didvan-server
 | `DIDVAN_SECURE_COOKIES` | Mark session cookies `Secure` | Set `true` behind HTTPS |
 | `DIDVAN_IP_ALLOWLIST` | Comma-separated allowed client IP addresses | Optional hardening |
 | `DIDVAN_INIT_USERNAME` / `DIDVAN_INIT_PASSWORD` | First-boot Super Admin bootstrap credentials | Remove after initial setup |
+| `DIDVAN_SUB_PATH_PREFIX` / `DIDVAN_SUB_DOMAIN` | Custom subscription URL prefix (default `/sub`) and link hostname override | Optional branding/stealth |
+| `DIDVAN_CONFIG_LOAD_CAPACITY` | Default per-node connection capacity (`10..1000000`, default `1000`) for `{LOAD}` | Used when panel `node_load_capacity` is `0` |
+| `DIDVAN_TRUSTED_PROXIES` / `DIDVAN_CORS_ALLOWED_ORIGINS` | Trusted reverse-proxy IPs for `X-Forwarded-For` and allowed CORS origins | Useful for reverse proxies & Mini Apps |
+| `DIDVAN_METRICS_TOKEN` / `DIDVAN_DISABLE_METRICS` / `DIDVAN_DISABLE_OPENAPI` | Guard `/metrics` with a bearer token or disable `/metrics` and `/api/v1/openapi.json` | Optional production hardening |
+| `DIDVAN_OUTBOUND_PROXY_URL` / `DIDVAN_TELEGRAM_API_BASE` | Global HTTP/SOCKS5 proxy fallback and custom Telegram Bot API mirror | Useful in filtered networks |
+| `DIDVAN_LOG_LEVEL` / `DIDVAN_LOG_FORMAT` | Tracing level filter and output format (`pretty` / `compact` / `json`) | Default `pretty` |
+| `DIDVAN_SESSION_TTL_HOURS` / `DIDVAN_TEMP_KEY_TTL_SECS` | Admin session cookie TTL (`1..720h`) and single-use temp setup key TTL (`60..3600s`) | Defaults `24` and `300` |
+| `DIDVAN_BACKUP_SPLIT_MB` / `DIDVAN_MAX_BODY_MB` | Telegram backup split chunk size (`1..49` MiB) and max HTTP body (`1..128` MiB) | Defaults `48` and `16` |
 | `THEHOLE_LEDGER` | Absolute path to persistent SQLite enforcement ledger | Required for crash-safe managed quotas |
 
 ## Edge Agent Environment Variables
@@ -30,6 +38,16 @@ Gozar runs as a single self-contained binary (`gozar`, built from `didvan-server
 | `DIDVAN_ZURVAN_API_URL` | Local loopback REST API URL of the edge core |
 | `DIDVAN_ZURVAN_TOKEN` | Edge core's own unique `api.secret` (never share controller secret) |
 | `DIDVAN_HEARTBEAT_SECS` | Heartbeat interval in seconds (default `15`) |
+| `DIDVAN_AGENT_HTTP_TIMEOUT_SECS` / `DIDVAN_AGENT_RETRY_DELAY_SECS` | Controller request timeout (`2..60s`) and failover retry delay (`0..30s`) |
+| `DIDVAN_AGENT_PROXY_URL` | Optional HTTP/SOCKS5 proxy URL for edge-to-controller traffic |
+| `DIDVAN_AGENT_DISABLE_COMMANDS` | Set `true` to disable controller-queued remote commands on this node |
+
+Full 30+ variable reference: [docs/configuration-env.md](https://github.com/theholecore/gozar/blob/codex/didvan-fleet/docs/configuration-env.md) and `packaging/iran-sanction/` for mirror/proxy deployment bundles.
+
+## Management CLIs (`didvan` & `didvan-node`)
+
+- `didvan` — interactive controller TUI (`status`, `start`, `stop`, `restart`, `logs`, `reset-pass`, `update`, `uninstall`).
+- `didvan-node` — interactive edge node CLI (`status`, `logs`, `restart`, `update`, `doctor`).
 
 ## Verify Running Version
 

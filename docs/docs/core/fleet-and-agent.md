@@ -16,3 +16,9 @@ Remote edge servers run `thehole` (`zurvan`) paired with `gozar-agent` (`didvan-
 - Expired policies fail closed and deny traffic even if the agent process stops.
 - Migration `0012` tracks monotonic policy succession per node; replayed or divergent policy snapshots fail closed to protect quota integrity.
 - Keep system clocks synchronized (NTP) on both controller and every edge node.
+
+## Remote Commands, Live Telemetry & `didvan-node` CLI (`v0.5.1`)
+
+- **Live Resource Telemetry:** Every heartbeat reports CPU %, RAM used/total, RX/TX bps, active connections, online users, uptime, and per-user online IPs — powering Fleet charts and live `{LOAD}` / `{NODE_CPU}` / `{NODE_RAM}` subscription remarks.
+- **Remote Node Command Queue:** Queue operational commands from the controller (`POST /api/v1/nodes/{id}/commands`) that `gozar-agent` executes on the next sync (disableable via `DIDVAN_AGENT_DISABLE_COMMANDS=true`).
+- **Network Resilience:** Tune `DIDVAN_AGENT_HTTP_TIMEOUT_SECS`, `DIDVAN_AGENT_RETRY_DELAY_SECS`, and `DIDVAN_AGENT_PROXY_URL` for filtered or high-latency paths, and operate edge hosts directly with the `didvan-node` CLI.

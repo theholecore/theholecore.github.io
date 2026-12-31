@@ -4,12 +4,12 @@ Get **Gozar** running in minutes on Linux `x86_64` (glibc 2.39+).
 
 ## Option 1: Release Archive (`install.sh`)
 
-Download the matching release archives and `SHA256SUMS` from [Gozar Releases](https://github.com/theholecore/gozar/releases/tag/v0.3.0) and [thehole Releases](https://github.com/theholecore/thehole/releases/tag/v0.2.0) into separate directories:
+Download the matching release archives and `SHA256SUMS` from [Gozar Releases](https://github.com/theholecore/gozar/releases/tag/v0.5.1) and [thehole Releases](https://github.com/theholecore/thehole/releases/tag/v0.2.0) into separate directories:
 
 ```bash
 sha256sum --strict -c SHA256SUMS
-tar -xzf gozar-v0.3.0-linux-x86_64.tar.gz
-bash gozar-v0.3.0-linux-x86_64/install.sh
+tar -xzf gozar-v0.5.1-linux-x86_64.tar.gz
+bash gozar-v0.5.1-linux-x86_64/install.sh
 ```
 
 The installer verifies checksums and links `current` under `$HOME/.local/opt` or `$PREFIX` without automatically starting any systemd unit.

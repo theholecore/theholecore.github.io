@@ -6,13 +6,31 @@ Gozar exposes a versioned JSON REST API under `/api/v1` (with an OpenAPI summary
 
 | Group | Example Endpoints |
 | :--- | :--- |
-| Auth & Passkeys | `GET /auth/status`, `POST /auth/login`, `POST /auth/2fa/enroll`, `POST /auth/passkeys/register/start` |
+| Auth & Passkeys | `GET /auth/status`, `POST /auth/login`, `POST /auth/2fa/enroll`, `POST /auth/passkeys/register/start`, `POST /auth/telegram-miniapp`, `POST /auth/temp-key` |
 | Core Control | `GET /zurvan/status`, `POST /zurvan/reload`, `POST /zurvan/keygen/structured`, `POST /zurvan/reality-check` |
 | Network & Ledger | `GET/POST /inbounds`, `GET/POST/PUT /outbounds`, `GET/POST/PUT /routing-rules`, `GET/PUT /dns`, `POST /diagnostics/route-trace` |
-| Users & Traffic | `GET/POST /users`, `PUT /users/{id}`, `GET /users/{id}/traffic`, `POST /users/bulk`, `GET /traffic/rollups` |
-| Hosts & Subscriptions | `GET/PUT /hosts`, `GET /hosts/preview/{user_id}`, `GET/PUT /subscriptions/settings`, `GET /sub/{token}` |
-| Fleet & Agent | `GET/POST /nodes`, `PUT /nodes/{id}/inbounds`, `POST /nodes/{id}/agent-key/rotate`, `POST /agent/heartbeat`, `POST /agent/traffic/snapshot`, `GET /agent/sync` |
+| Users & Analytics | `GET/POST /users`, `PUT /users/{id}`, `GET /users/{id}/online-ips`, `POST /users/bulk`, `POST /users/cleanup-expired`, `GET /analytics/users-stats`, `GET /analytics/nodes/{id}/resources` |
+| Hosts & Subscriptions | `GET/PUT /hosts`, `GET /hosts/preview/{user_id}`, `GET/PUT /subscriptions/settings`, `GET/PUT /subscriptions/advanced-settings`, `GET/PUT /full-client-templates`, `GET/PUT /admins/{id}/sub-branding`, `GET /sub/{token}` |
+| Webhooks, RBAC & Keys | `GET/PUT /webhooks/settings`, `GET/POST /webhooks/outbox`, `GET/PUT /roles`, `GET/POST/PUT /system/api-keys`, `GET/PUT /system/cleanup-settings`, `GET/PUT /system/telegram-miniapp` |
+| Fleet & Agent | `GET/POST /nodes`, `PUT /nodes/{id}/inbounds`, `POST/GET /nodes/{id}/commands`, `POST /nodes/{id}/agent-key/rotate`, `POST /agent/heartbeat`, `POST /agent/traffic/snapshot`, `GET /agent/sync` |
 | Workers & System | `GET/POST /workers`, `GET/POST /system/backups`, `POST /system/tls/issue`, `GET /system/version` |
+
+## Python SDK & Telegram Bot Companion
+
+- **Official Async Python SDK:** `sdk/python/didvan_sdk/` (`DidvanClient` covering users, analytics, webhooks, roles, subscriptions, and backups).
+- **Standalone Management Bot:** `companion/didvan-bot/` (Telegram admin management companion built on the REST API).
+
+## Managed Split-IP inbound fields
+
+For [two managed nodes](../core/split-ip-and-workers) in the development build, set `share_address_strategy` to `custom` and `share_host_override` to the upload IP. The fields below refer to decoded JSON strings on the inbound.
+
+| Field | Purpose |
+| --- | --- |
+| `transport_json.node_pair` | Distinct `upload` and `download` node UUIDs |
+| `transport_json.download_settings` | Download IP in `server`, optional `port`, `path`, `host`, `server_name`, `xmux` and `xPaddingBytes` |
+| `tls_json.download` | Optional complete download identity. Omit to share the root identity. |
+
+Keep server keys out of transport fields and [public exports](./hosts-and-subscriptions). Allocate the subscription to the upload owner.
 
 ## Idempotent Provisioning Pattern
 

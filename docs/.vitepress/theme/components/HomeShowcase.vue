@@ -7,6 +7,14 @@ const isFa = computed(() => props.lang === "fa");
 
 const screens = computed(() => [
   {
+    id: "sub-engine",
+    label: isFa.value ? "موتور اشتراک و بار زنده" : "Sub Engine & Load",
+    src: "/screenshot-sub-engine.png",
+    caption: isFa.value
+      ? "متغیرهای زنده بار نود ({LOAD}، {NODE_CPU}، {NODE_FLAG})، متغیرهای سفارشی تو‌در‌تو، مرتب‌سازی هوشمند و پیش‌فرض‌های هدر Happ / Hiddify / v2RayTun."
+      : "Live node load remarks ({LOAD}, {NODE_CPU}, {NODE_FLAG}), two-pass nested custom variables, load sorting, and Happ / Hiddify / v2RayTun header presets.",
+  },
+  {
     id: "routing",
     label: isFa.value ? "روتینگ و اوت‌باند" : "Routing & Outbounds",
     src: "/screenshot-routing.png",
@@ -40,7 +48,7 @@ const screens = computed(() => [
   },
 ]);
 
-const activeScreen = ref("routing");
+const activeScreen = ref("sub-engine");
 const currentScreen = computed(
   () => screens.value.find((s) => s.id === activeScreen.value) ?? screens.value[0],
 );
@@ -49,7 +57,7 @@ const installTabs = computed(() => [
   {
     id: "release",
     label: isFa.value ? "آرشیو ریلیز (Linux)" : "Release Archive (Linux)",
-    code: `sha256sum --strict -c SHA256SUMS\ntar -xzf gozar-v0.3.0-linux-x86_64.tar.gz\nbash gozar-v0.3.0-linux-x86_64/install.sh`,
+    code: `sha256sum --strict -c SHA256SUMS\ntar -xzf gozar-v0.5.1-linux-x86_64.tar.gz\nbash gozar-v0.5.1-linux-x86_64/install.sh`,
   },
   {
     id: "tunnel",
@@ -95,13 +103,13 @@ async function copyInstall() {
         <div class="thc-repo-body">
           <div class="thc-repo-head">
             <span class="thc-repo-name">theholecore/gozar</span>
-            <span class="thc-badge thc-badge-blue">v0.3.0</span>
+            <span class="thc-badge thc-badge-blue">v0.5.1</span>
           </div>
           <p class="thc-repo-desc">
             {{
               isFa
-                ? "پنل مدیریت و کنترل‌پلین ناوگان چندنودی با رابط وب دوزبانه فارسی/انگلیسی و API مستقل."
-                : "Multi-node fleet control plane with node-scoped routing, subscriptions, and bilingual embedded UI."
+                ? "پنل مدیریت و کنترل‌پلین ناوگان چندنودی با موتور اشتراک زنده ({LOAD})، هدرهای Happ، وب‌هوک HMAC، آنالیتیکس و رابط وب دوزبانه."
+                : "Multi-node fleet control plane with live node-load subscriptions ({LOAD}), Happ headers, HMAC webhooks, analytics, and bilingual UI."
             }}
           </p>
         </div>
