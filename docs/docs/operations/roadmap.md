@@ -19,6 +19,22 @@ The version targets below are planning estimates. No release has been assigned t
 - **`v0.5.0` (PasarGuard Parity Stages G1–G8):** Structured HMAC-SHA256 webhooks with persistent outbox/proxy/Telegram topics & threshold reminders; fleet analytics, live online IPs, admin usage & retention/rollup; User-Agent rules, Outline/WireGuard exports, Jalali tokens, HWID policy, app catalog & full client templates; granular `RolePolicy`, metered/rotatable API keys, bulk template ops & expired cleanup; `didvan` & `didvan-node` CLIs, `packaging/iran-sanction/`, Telegram split backups, temp keys & remote node command queue; Telegram Mini App HMAC auth, standalone `didvan-bot` companion & async Python `didvan-sdk`.
 - **`v0.5.1` (Unified Variable Engine, Live Node Load & Runtime Env Vars):** Two-pass nested custom variables applied everywhere (remarks, paths, title, announce, headers, portal, host preview), live node load tokens (`{LOAD}`, `{LOAD_EMOJI}`, `{NODE_FLAG}`, `{NODE_CPU}`, `{NODE_RAM}`, `{NODE_BW}`), `auto_append_load`, `sort_by_load`, Happ/Hiddify/v2RayTun/Clash presets & Base64 inline `#header:` placement, plus 30+ controller/agent runtime environment variables.
 
+## Next Patch Backlog (`v0.5.2` · Panel & Settings Audit)
+
+Items verified as stored-only, bypassed, or missing UI during the `v0.5.1` PasarGuard panel/settings audit (tracked in [00-pasarguard-feature-gaps.md](https://github.com/theholecore/gozar/blob/codex/didvan-fleet/docs/roadmap/00-pasarguard-feature-gaps.md)):
+
+- **P0/P1 Runtime Enforcement Fixes (`P52-1`–`P52-7`):**
+  - Route `/sub/{token}/raw` through `render_download` (currently reads `list_inbounds()` directly, bypassing HWID, UA rules, hosts, load sorting, variables, and Happ headers).
+  - Enforce stored `RolePolicy` (`RoleLimits`, `RoleFeatures`, `RoleAccess`, `RoleHwidSettings`, auto-disable/disconnect) in server handlers and expose a full UI editor.
+  - Consume saved `FullClientTemplate` entries during `/sub/{token}` rendering instead of CRUD-only storage.
+  - Enforce `hwid.fallback_limit`, `min_limit`, `max_limit`, and `require_hwid_for_manual_sub` inside `devices::record` / `record_fetch`.
+  - Wire or clean up `AdvancedSubSettings.url_prefix` (currently not mounted as an Axum route) and `clients_limit` (unread).
+  - Persist `DIDVAN_IP_ALLOWLIST`, `DIDVAN_TLS_HOST`, `DIDVAN_TLS_CERT`, and `DIDVAN_TLS_KEY` in `sync_env_file_if_present` when saving Panel Settings.
+  - Expose `on_hold_timeout_action` (`activate | disable | delete`) in `CreateUserRequest`/`UpdateUserRequest` and the Users UI.
+- **P1/P2 Panel UI & Legacy Compatibility (`P52-8`–`P52-11`):**
+  - Add UI editors for per-admin `AdminSubBranding` (custom domain, title, support URL, custom variables), `allow_browser_config` / `disable_sub_template`, and 1-click **Generate Temp Key**.
+  - Replace hardcoded `reset_strategy: "monthly"` in Plan Presets, add DNS-01 provider token fields and missing translations in Panel Settings, and add `outline`/`wireguard` tail mappings to `legacy.rs`.
+
 ## Planned Waves
 
 | Wave | Target | Focus | Scope |
